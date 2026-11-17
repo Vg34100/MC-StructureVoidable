@@ -22,9 +22,28 @@ public final class StructureVoidConfigChecks {
         check(ModConfigs.CONFIG == null && ModConfigs.OUTLINE_SIZE == null,
                 "vanilla shape queries initialized the config or loader too early");
         System.setProperty("structurevoidable.test.loaderReady", "true");
+        // Releases up to 1.0.4 used <name>-<version>.properties; the newest is carried over once.
+        Path configDir = root.resolve("config");
+        Files.createDirectories(configDir);
+        byte[] customized = Files.readAllBytes(fixtures.resolve("legacy-customized.properties"));
+        byte[] older = new String(customized, java.nio.charset.StandardCharsets.UTF_8)
+                .replace("config.block.type=deepslate", "config.block.type=dirt").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        Files.write(configDir.resolve("structurevoidableconfig-1.0.2.properties"), older);
+        Files.write(configDir.resolve("structurevoidableconfig-1.0.10.properties"), customized);
         ModConfigs.registerConfigs();
-        check(Files.isRegularFile(root.resolve("config/structurevoidableconfig-1.0.3.properties")),
-                "real config initialization changed the filename");
+        check(Files.isRegularFile(configDir.resolve("structurevoidableconfig.properties")),
+                "real config initialization did not use the stable filename");
+        check(Arrays.equals(customized, Files.readAllBytes(configDir.resolve("structurevoidableconfig.properties"))),
+                "newest versioned file was not carried over byte-for-byte");
+        check(ModConfigs.CONFIG.getOrDefault("config.block.type", "stone").equals("deepslate"),
+                "carried-over settings were not loaded");
+        check(Arrays.equals(older, Files.readAllBytes(configDir.resolve("structurevoidableconfig-1.0.2.properties")))
+                && Arrays.equals(customized, Files.readAllBytes(configDir.resolve("structurevoidableconfig-1.0.10.properties"))),
+                "legacy versioned files were modified");
+        Files.write(configDir.resolve("structurevoidableconfig-1.0.11.properties"), older);
+        check(SimpleConfig.stablePath(configDir, "structurevoidableconfig").equals(configDir.resolve("structurevoidableconfig.properties"))
+                && Arrays.equals(customized, Files.readAllBytes(configDir.resolve("structurevoidableconfig.properties"))),
+                "existing stable file was replaced by a later versioned file");
         var defaults = ModConfigs.createProvider();
         check(defaults.keys().size() == 8, "all existing keys tracked once");
         check(defaults.get("").contains("config.display.block=false\n"), "boolean display default");
