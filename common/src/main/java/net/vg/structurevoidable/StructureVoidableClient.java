@@ -13,6 +13,16 @@ public class StructureVoidableClient {
      */
     public static void initializeClient() {
         ModKeyMaps.register();
+        initializeRenderers();
+    }
+
+    /** Forge: keys are registered in the native key-mapping event; this adds handlers and renderers. */
+    public static void initializeClientWithNativeKeys() {
+        ModKeyMaps.registerHandlers();
+        initializeRenderers();
+    }
+
+    private static void initializeRenderers() {
         // Log the initialization start
         Constants.LOGGER.info("Initializing client-side components for Structure Voidable...");
 

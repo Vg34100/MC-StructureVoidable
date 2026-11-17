@@ -46,13 +46,22 @@ public class ModKeyMaps {
     private static final List<String> OUTLINE_SIZES = Arrays.asList("none", "small", "medium", "large");
     private static final List<String> BLOCK_TYPES = Arrays.asList("none", "default", "stone", "deepslate", "dirt", "netherrack", "endstone");
 
+    /** All key mappings, for loaders that register them through a native event. */
+    public static List<KeyMapping> mappings() {
+        return List.of(CUSTOM_KEYMAPPING, CYCLE_OUTLINE_SIZE_KEYMAPPING, CYCLE_BLOCK_TYPE_KEYMAPPING);
+    }
+
+    /** Fabric/NeoForge: Architectury registration plus key handlers. */
     public static void register() {
-        KeyMappingRegistry.register(CUSTOM_KEYMAPPING);
-        KeyMappingRegistry.register(CYCLE_OUTLINE_SIZE_KEYMAPPING);
-        KeyMappingRegistry.register(CYCLE_BLOCK_TYPE_KEYMAPPING);
+        mappings().forEach(KeyMappingRegistry::register);
+        registerHandlers();
+    }
 
-
-
+    /**
+     * Key handlers only. Forge 1.20.1 fires RegisterKeyMappingsEvent before client setup, so
+     * its keys are registered natively (ForgeClientHooks) and setup only calls this.
+     */
+    public static void registerHandlers() {
         ClientTickEvent.CLIENT_POST.register(minecraft -> {
             while (CUSTOM_KEYMAPPING.consumeClick()) {
                 // Do action here
