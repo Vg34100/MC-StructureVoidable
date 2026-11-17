@@ -28,8 +28,9 @@ public class ModConfigs {
         // ready. Keep class loading inert; construct the schema during mod init.
         configs = createProvider();
 
-        CONFIG = SimpleConfig.of(SimpleConfig.versionedPath(Platform.getConfigFolder(),
-                Constants.MOD_ID + "config", Constants.MOD_VERSION)).provider(configs)
+        // Stable name; releases up to 1.0.4 used <name>-<version>.properties (carried over once).
+        CONFIG = SimpleConfig.of(SimpleConfig.stablePath(Platform.getConfigFolder(),
+                Constants.MOD_ID + "config")).provider(configs)
                 .diagnostic(Constants.LOGGER::warn).request();
 
         assignConfigs();

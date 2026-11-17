@@ -30,6 +30,10 @@ import dev.architectury.platform.Platform;
 import net.vg.structurevoidable.Constants;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+import java.nio.file.Files;
+import java.nio.file.DirectoryStream;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -69,6 +73,71 @@ public final class SimpleConfig {
         if (!filename.matches("[a-zA-Z0-9_.-]+") || !version.matches("[a-zA-Z0-9_.+-]+"))
             throw new IllegalArgumentException("Expected filename components, not a path");
         return folder.resolve(filename + "-" + version + ".properties");
+    }
+
+    /**
+     * Preferred suite policy: stable {@code <filename>.properties}. If it does not exist yet, the
+     * newest legacy {@code <filename>-<version>.properties} (numeric version order) is copied to it
+     * once; legacy files are never modified, so older releases keep working.
+     */
+    public static Path stablePath(Path folder, String filename) {
+        if (!filename.matches("[a-zA-Z0-9_.-]+"))
+            throw new IllegalArgumentException("Expected a filename component, not a path");
+        Path stable = folder.resolve(filename + ".properties");
+        if (Files.exists(stable)) return stable;
+        Path legacy = newestVersionedFile(folder, filename);
+        if (legacy != null) {
+            try {
+                Files.copy(legacy, stable);
+                Constants.LOGGER.info("Config '{}' carried over settings from {}", stable.getFileName(), legacy.getFileName());
+            } catch (IOException e) {
+                Constants.LOGGER.warn("Config '{}' could not copy settings from {}: {}", stable.getFileName(), legacy.getFileName(), e.toString());
+            }
+        }
+        return stable;
+    }
+
+    /** Newest {@code <filename>-<version>.properties} by numeric version, or null. */
+    static Path newestVersionedFile(Path folder, String filename) {
+        String prefix = filename + "-", suffix = ".properties";
+        Path newest = null;
+        int[] newestVersion = null;
+        try (DirectoryStream<Path> files = Files.newDirectoryStream(folder, prefix + "*" + suffix)) {
+            for (Path file : files) {
+                String name = file.getFileName().toString();
+                int[] version = parseVersion(name.substring(prefix.length(), name.length() - suffix.length()));
+                if (version != null && (newestVersion == null || compareVersions(version, newestVersion) > 0)) {
+                    newest = file;
+                    newestVersion = version;
+                }
+            }
+        } catch (IOException | RuntimeException ignored) {
+            // Missing or unreadable folder: nothing to carry over.
+        }
+        return newest;
+    }
+
+    private static int[] parseVersion(String text) {
+        Matcher matcher = Pattern.compile("^(\\d+(?:\\.\\d+)*)").matcher(text);
+        if (!matcher.find()) return null;
+        String[] parts = matcher.group(1).split("\\.");
+        int[] version = new int[parts.length];
+        for (int i = 0; i < parts.length; i++) {
+            try {
+                version[i] = Integer.parseInt(parts[i]);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return version;
+    }
+
+    private static int compareVersions(int[] a, int[] b) {
+        for (int i = 0; i < Math.max(a.length, b.length); i++) {
+            int left = i < a.length ? a[i] : 0, right = i < b.length ? b[i] : 0;
+            if (left != right) return Integer.compare(left, right);
+        }
+        return 0;
     }
 
     private final Consumer<String> diagnostic;
