@@ -39,7 +39,12 @@ public class ModKeyMaps {
     public static final KeyMapping CYCLE_BLOCK_TYPE_KEYMAPPING = new KeyMapping(
             "key.cycle_block_type",
             KEY_TYPE,
+            // 26.2 added a vanilla Friends key on O; a shared key only fires one of them
+            //? if >=26.2 {
+            /*InputConstants.KEY_K,
+            *///? } else {
             InputConstants.KEY_O,
+            //? }
             CATEGORY
     );
 
