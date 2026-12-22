@@ -1,0 +1,27 @@
+# Structure Voidable release check, all real input: the three keys change what is shown.
+world flat
+wait 60
+keyconflicts key.toggle_outline_visible key.cycle_outline_size key.cycle_block_type
+run gamemode creative
+run tp @s 0.5 -60 0.5 0 20
+run fill -1 -60 3 1 -58 5 minecraft:structure_void
+wait 10
+client net.vg.structurevoidable.playtest.VoidHooks#set false none small
+expect net.vg.structurevoidable.playtest.VoidHooks#is false none small
+press key.toggle_outline_visible
+wait 5
+expect net.vg.structurevoidable.playtest.VoidHooks#is true none small
+press key.cycle_outline_size
+wait 5
+expect net.vg.structurevoidable.playtest.VoidHooks#is true none medium
+press key.cycle_block_type
+wait 5
+expect net.vg.structurevoidable.playtest.VoidHooks#is true default medium
+press key.cycle_block_type
+wait 5
+expect net.vg.structurevoidable.playtest.VoidHooks#is true stone medium
+screenshot voids_stone
+press key.toggle_outline_visible
+wait 5
+expect net.vg.structurevoidable.playtest.VoidHooks#is false stone medium
+quit
