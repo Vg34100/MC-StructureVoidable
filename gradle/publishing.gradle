@@ -7,6 +7,9 @@ import java.security.MessageDigest
 def manifestFile = rootProject.file(providers.gradleProperty('publish_manifest').get())
 def manifest = new JsonSlurper().parse(manifestFile)
 def row = manifest.entries.find { it.target == project.name }
+def onlySome = rootProject.file("gradle/publishing.properties").readLines().any { it.trim() ==~ /publish_targets\s*=\s*\S.*/ }
+// A patch release (publish_targets) leaves the other versions out of the manifest; they get no upload tasks.
+if (!row && onlySome) return
 if (!row) throw new GradleException("No publication entry for ${project.path}")
 def artifact = rootProject.file(row.artifact)
 def real = providers.gradleProperty('publish_confirm').getOrElse('false') == 'true'
