@@ -186,7 +186,9 @@ def run(command, run_dir, artifact, project_root, legacy=False, neoforge=None, l
                 screen = 'net/minecraft/client/gui/screens/AccessibilityOnboardingScreen' if forge_loader else 'net/minecraft/class_8032'
                 if class_logs and "Initializing 'net/minecraftforge/client/gui/LoadingErrorScreen'" in classes:
                     raise RuntimeError('Forge opened its loading-error screen')
-                if legacy and class_logs and f"Initializing '{screen}'" in classes:
+                title = 'net/minecraft/client/gui/screens/TitleScreen' if forge_loader else 'net/minecraft/class_442'
+                # A pre-written options.txt (muted launch) skips the first-run screen on 1.20.1; the title screen counts too.
+                if legacy and class_logs and (f"Initializing '{screen}'" in classes or f"Initializing '{title}'" in classes):
                     # 1.21.1's onGameLoadFinished creates the first-run screen
                     # after finishReload; it has no startedCleanly option.
                     first_screen_at = first_screen_at or time.monotonic()
