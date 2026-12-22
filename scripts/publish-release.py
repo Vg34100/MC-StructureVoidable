@@ -106,6 +106,11 @@ def publication_plan(root=ROOT):
                             version_name=config["version_name"].format(**values),
                             version_number=config["version_number"].format(**values), version_type=kind,
                             dependencies=dependencies(metadata, loader, target, config)))
+    only = [n.strip() for n in config.get("publish_targets", "").split(",") if n.strip()]
+    if only:  # patch releases upload only the targets that changed
+        if not set(only) <= {e["target"] for e in entries}:
+            raise ValueError("publish_targets names unknown targets: " + ", ".join(sorted(set(only) - {e["target"] for e in entries})))
+        entries = [e for e in entries if e["target"] in only]
     if not entries or len({v["version_number"] for v in entries}) != len(entries):
         raise ValueError("Publishing matrix empty or internal version numbers are not unique")
     return dict(project_id=config["modrinth_project_id"], project_slug=config["modrinth_project_slug"],
