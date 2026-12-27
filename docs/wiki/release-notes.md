@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.5 older neoforge
+
+- keys show up in Controls on NeoForge again, so you can rebind them
+
 ## 1.0.5
 
 - cycle block type key moved to K on 26.2 and 26.3, O clashed with the new vanilla Friends key
