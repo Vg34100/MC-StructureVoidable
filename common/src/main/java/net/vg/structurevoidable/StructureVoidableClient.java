@@ -1,6 +1,8 @@
 package net.vg.structurevoidable;
 
+import dev.architectury.event.events.client.ClientTickEvent;
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
+import net.vg.structurevoidable.client.StructureAreas;
 import net.vg.structurevoidable.block.entity.ModBlockEntities;
 import net.vg.structurevoidable.render.StructureVoidBlockEntityRenderer;
 import net.vg.structurevoidable.util.ModKeyMaps;
@@ -32,6 +34,8 @@ public class StructureVoidableClient {
                 ModBlockEntities.STRUCTURE_VOID_BLOCK_ENTITY.get(),
                 StructureVoidBlockEntityRenderer::new
         );
+        // Save areas of nearby structure blocks, for the inside/outside outline colours.
+        ClientTickEvent.CLIENT_POST.register(StructureAreas::tick);
         // Log the successful initialization
         Constants.LOGGER.info("Client-side components initialized for Structure Voidable");
     }

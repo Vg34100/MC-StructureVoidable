@@ -24,6 +24,9 @@
     ],
     "modmenu": [
       "net.vg.structurevoidable.fabric.modmenu.StructureVoidableModMenu"
+    ],
+    "jade": [
+      "net.vg.structurevoidable.compat.jade.StructureVoidableJadePlugin"
     ]
   },
   "mixins": [
@@ -37,7 +40,8 @@
     "fabric-api": "*"
   },
   "suggests": {
-    "modmenu": "*"
+    "modmenu": "*",
+    "jade": "*"
   },
   "custom": {
     "modmenu" : {

@@ -1,7 +1,11 @@
 package net.vg.structurevoidable.playtest;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.vg.playtest.Playtest;
+import net.vg.structurevoidable.client.StructureAreas;
+import net.vg.structurevoidable.client.gui.screen.option.MainOptionScreen;
+import net.vg.structurevoidable.render.VoidVisibility;
 import net.vg.structurevoidable.config.ModConfigs;
 
 /** Trailer helpers (test only). */
@@ -25,5 +29,39 @@ public final class VoidHooks {
         return (a[0].equals("-") || Boolean.parseBoolean(a[0]) == ModConfigs.OUTLINE_VISIBLE)
                 && (a[1].equals("-") || a[1].equals(ModConfigs.BLOCK_TYPE))
                 && (a.length < 3 || a[2].equals("-") || a[2].equals(String.valueOf(ModConfigs.OUTLINE_SIZE)));
+    }
+
+    /** expect ...#area X Y Z inside|outside|none : how the void at X Y Z is classed against nearby save areas. */
+    public static boolean area(Minecraft mc, String args) {
+        String[] a = args.trim().split("\\s+");
+        BlockPos pos = new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+        String now = !StructureAreas.any() ? "none" : StructureAreas.inside(pos) ? "inside" : "outside";
+        Playtest.note("void " + pos.toShortString() + " is " + now + ", colour " + Integer.toHexString(VoidVisibility.color(pos)));
+        return now.equals(a[3]);
+    }
+
+    /** expect ...#shown X Y Z true|false : would the void at X Y Z be drawn now. */
+    public static boolean shown(Minecraft mc, String args) {
+        String[] a = args.trim().split("\\s+");
+        BlockPos pos = new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+        boolean now = VoidVisibility.shouldShow(pos);
+        Playtest.note("void " + pos.toShortString() + " shown=" + now);
+        return now == Boolean.parseBoolean(a[3]);
+    }
+
+    /** client ...#range short|medium|far : outline range for a screenshot. */
+    public static void range(Minecraft mc, String args) { // playtest-allow: setup: outline range for the far screenshot
+        ModConfigs.OUTLINE_RANGE = args.trim();
+        Playtest.note("outline range " + ModConfigs.OUTLINE_RANGE);
+    }
+
+    /** client ...#settings : open the mod's settings screen (normally reached through Mod Menu). */
+    public static void settings(Minecraft mc, String args) { // playtest-allow: setup: the settings screen for a screenshot
+        mc.setScreen(new MainOptionScreen(null));
+    }
+
+    /** client ...#full true|false : full-block outlines, so colours read well in a screenshot. */
+    public static void full(Minecraft mc, String args) { // playtest-allow: setup: outline style for a screenshot
+        ModConfigs.FULL_BLOCK_RENDER = Boolean.parseBoolean(args.trim());
     }
 }

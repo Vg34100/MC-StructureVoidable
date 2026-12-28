@@ -1,0 +1,37 @@
+# How structure voids show up in each game mode (real hotbar + real Insert key).
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamerule doDaylightCycle false
+run gamemode creative
+run tp @s 0.5 -60 0.5 0 25
+run fill -2 -60 4 2 -58 6 minecraft:structure_void
+run setblock 0 -60 5 minecraft:stone
+client net.vg.structurevoidable.playtest.VoidHooks#set false none small
+run clear @s
+run item replace entity @s hotbar.1 with minecraft:structure_void
+hud on
+chat clear
+wait 40
+screenshot 1_creative_empty_hand
+tap 2
+wait 60
+screenshot 2_creative_holding_void
+run gamemode survival
+wait 60
+chat clear
+wait 20
+screenshot 3_survival_holding_void
+run gamemode adventure
+wait 60
+chat clear
+wait 20
+screenshot 4_adventure_holding_void
+tap 1
+press key.toggle_outline_visible
+wait 20
+expect net.vg.structurevoidable.playtest.VoidHooks#is true none small
+screenshot 5_adventure_insert_key
+press key.toggle_outline_visible
+quit

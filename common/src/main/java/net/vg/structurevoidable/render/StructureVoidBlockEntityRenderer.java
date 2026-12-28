@@ -32,7 +32,9 @@ public class StructureVoidBlockEntityRenderer implements BlockEntityRenderer<Str
         public boolean outlineVisible;
         public boolean displayBlock;
         public boolean fullBlockRender;
-        public String outlineColor;
+        public final List<Integer> colors = new ArrayList<>();
+        public final List<Double> insets = new ArrayList<>();
+        public double rangeSq;
         public String blockType;
         public final List<BlockPos> structureVoidPositions = new ArrayList<>();
         public Holder<Biome> biome;
@@ -51,12 +53,14 @@ public class StructureVoidBlockEntityRenderer implements BlockEntityRenderer<Str
     @Override
     public void extractRenderState(StructureVoidBlockEntity be, RenderState state, float partialTick, Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderState.extractBase(be, state, overlay);
-        state.outlineVisible = ModConfigs.OUTLINE_VISIBLE;
+        state.outlineVisible = VoidVisibility.shouldShow(be.getBlockPos());
+        state.rangeSq = VoidVisibility.rangeSq();
         state.displayBlock = ModConfigs.DISPLAY_BLOCK;
         state.fullBlockRender = ModConfigs.FULL_BLOCK_RENDER;
-        state.outlineColor = ModConfigs.OUTLINE_COLOR;
         state.blockType = ModConfigs.BLOCK_TYPE;
         state.structureVoidPositions.clear();
+        state.colors.clear();
+        state.insets.clear();
         state.biome = null;
         state.cardinalLighting = null;
         state.lightEngine = null;
@@ -68,6 +72,8 @@ public class StructureVoidBlockEntityRenderer implements BlockEntityRenderer<Str
             state.lightEngine = clientLevel.getLightEngine();
             if (clientLevel.getBlockState(blockPos).is(Blocks.STRUCTURE_VOID)) {
                 state.structureVoidPositions.add(blockPos.immutable());
+                state.colors.add(VoidVisibility.color(blockPos));
+                state.insets.add(VoidVisibility.inset(blockPos));
             }
         }
     }
@@ -77,7 +83,7 @@ public class StructureVoidBlockEntityRenderer implements BlockEntityRenderer<Str
         if (!state.outlineVisible) return;
 
         double distSq = state.blockPos.distToCenterSqr(cameraRenderState.pos.x, cameraRenderState.pos.y, cameraRenderState.pos.z);
-        if (distSq > 128.0) return;
+        if (distSq > state.rangeSq) return;
 
         if (!state.displayBlock) {
             renderOutlines(state);
@@ -87,14 +93,11 @@ public class StructureVoidBlockEntityRenderer implements BlockEntityRenderer<Str
     }
 
     private void renderOutlines(RenderState state) {
-        int color = getColor(state.outlineColor);
-        GizmoStyle style = GizmoStyle.stroke(color);
-
-        for (BlockPos pos : state.structureVoidPositions) {
-            AABB box = state.fullBlockRender
-                    ? new AABB(pos)
-                    : new AABB(pos).deflate(0.45);
-            Gizmos.cuboid(box, style);
+        for (int i = 0; i < state.structureVoidPositions.size(); i++) {
+            BlockPos pos = state.structureVoidPositions.get(i);
+            double inset = state.insets.get(i);
+            AABB box = inset <= 0.0 ? new AABB(pos) : new AABB(pos).deflate(inset);
+            Gizmos.cuboid(box, GizmoStyle.stroke(state.colors.get(i)));
         }
     }
 
@@ -132,17 +135,5 @@ public class StructureVoidBlockEntityRenderer implements BlockEntityRenderer<Str
             //? }
             poseStack.popPose();
         }
-    }
-
-    private static int getColor(String outlineColor) {
-        return switch (outlineColor) {
-            case "void" -> packARGB(0.14F, 0.70F, 0.78F);
-            case "barrier" -> packARGB(1.0F, 0.0F, 0.0F);
-            default -> packARGB(1.0F, 0.75F, 0.75F);
-        };
-    }
-
-    private static int packARGB(float r, float g, float b) {
-        return (0xFF << 24) | ((int)(r * 255) << 16) | ((int)(g * 255) << 8) | (int)(b * 255);
     }
 }

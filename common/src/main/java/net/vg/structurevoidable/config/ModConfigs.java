@@ -22,6 +22,10 @@ public class ModConfigs {
     public static boolean DISPLAY_BLOCK;
     public static String BLOCK_TYPE;
 
+    public static boolean HOLDING_SHOWS_OUTLINE;
+    public static boolean SAVE_AREA_COLORS;
+    public static String OUTLINE_RANGE;
+
     public static void registerConfigs() {
         Constants.LOGGER.info("Registering mod configurations.");
         // Vanilla can query the mixed-in block's shape before the loader is
@@ -78,6 +82,19 @@ public class ModConfigs {
                 "Options include: stone, deepslate, dirt, netherrack, and endstone",
                 "Default: stone"
         ));
+        configs.addKeyValuePair(new Pair<>("config.holding.shows.outline", true), Arrays.asList(
+                "If holding a structure void (either hand, any game mode) should show the outlines",
+                "Default: True"
+        ));
+        configs.addKeyValuePair(new Pair<>("config.save.area.colors", true), Arrays.asList(
+                "If voids inside a save-mode structure block's area are green and voids outside it orange",
+                "Default: True"
+        ));
+        configs.addKeyValuePair(new Pair<>("config.outline.range", "short"), Arrays.asList(
+                "How far away outlines are drawn",
+                "Options include: short (11 blocks), medium (24 blocks), far (48 blocks)",
+                "Default: short"
+        ));
         return configs;
     }
 
@@ -94,6 +111,10 @@ public class ModConfigs {
 
         DISPLAY_BLOCK = CONFIG.getOrDefault("config.display.block", false);
         BLOCK_TYPE = CONFIG.getOrDefault("config.block.type", "stone");
+
+        HOLDING_SHOWS_OUTLINE = CONFIG.getOrDefault("config.holding.shows.outline", true);
+        SAVE_AREA_COLORS = CONFIG.getOrDefault("config.save.area.colors", true);
+        OUTLINE_RANGE = CONFIG.getOrDefault("config.outline.range", "short");
 
         Constants.LOGGER.info("All {} configurations have been set properly.", configs.getConfigsList().size());
     }
