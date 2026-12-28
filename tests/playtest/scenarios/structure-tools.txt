@@ -1,0 +1,115 @@
+# Structure maker tools: holding a void in survival, save-area colours, "Show invisible blocks",
+# Jade tooltips, saving with the real structure block screen, /structurevoidable audit, range, settings.
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run kill @e[type=!player]
+run gamemode creative
+run tp @s 0.5 -60 -3 0 15
+run fill -3 -60 4 3 -58 6 minecraft:structure_void
+run setblock -1 -60 5 minecraft:stone
+run setblock -2 -58 4 minecraft:air
+client net.vg.structurevoidable.playtest.VoidHooks#set false none small
+run clear @s
+run item replace entity @s hotbar.1 with minecraft:structure_void
+hud on
+# 1. survival, holding a void: outlines and markers
+run gamemode survival
+tap 2
+wait 60
+chat clear
+expect net.vg.structurevoidable.playtest.VoidHooks#shown 2 -60 5 true
+screenshot 01_survival_holding_void
+tap 1
+wait 20
+expect net.vg.structurevoidable.playtest.VoidHooks#shown 2 -60 5 false
+screenshot 02_survival_empty_hand
+# 2. save-mode structure blocks: inside green, outside orange
+run gamemode creative
+run setblock -4 -60 2 minecraft:structure_block[mode=save]{mode:"SAVE",name:"demo:hut",posX:1,posY:0,posZ:2,sizeX:4,sizeY:3,sizeZ:3,showboundingbox:1b}
+run setblock 8 -60 2 minecraft:structure_block[mode=save]{mode:"SAVE",name:"demo:box",posX:1,posY:0,posZ:2,sizeX:3,sizeY:3,sizeZ:3,showboundingbox:1b}
+run setblock 10 -60 5 minecraft:stone
+run setblock 5 -60 2 minecraft:jigsaw[orientation=up_north]{name:"minecraft:bottom",target:"minecraft:top",pool:"minecraft:village/plains/houses",final_state:"minecraft:cobblestone",joint:"rollable"}
+run tp @s 0.5 -60 -5 0 8
+client net.vg.structurevoidable.playtest.VoidHooks#full true
+tap 2
+wait 40
+chat clear
+expect net.vg.structurevoidable.playtest.VoidHooks#area -3 -60 4 inside
+expect net.vg.structurevoidable.playtest.VoidHooks#area 3 -60 4 outside
+screenshot 03_save_area_colors
+client net.vg.structurevoidable.playtest.VoidHooks#full false
+# 3. empty hand, structure block "Show invisible blocks" on: its voids still show
+tap 1
+run data merge block -4 -60 2 {showair:1b}
+wait 120
+chat clear
+expect net.vg.structurevoidable.playtest.VoidHooks#shown -3 -60 4 true
+expect net.vg.structurevoidable.playtest.VoidHooks#shown 3 -60 4 false
+screenshot 04_show_invisible_blocks
+run data merge block -4 -60 2 {showair:0b}
+# 4. Jade tooltips (within reach)
+run tp @s -3.5 -60 -0.5 0 0
+aim -3.5 -59.5 2.5
+wait 30
+screenshot 05_jade_structure_block
+run tp @s 5.5 -60 -0.5 0 0
+aim 5.5 -59.5 2.5
+wait 30
+screenshot 06_jade_jigsaw
+# 5. save both with the real structure block screen
+run tp @s -3.5 -60 -0.5 0 0
+aim -3.5 -59.5 2.5
+wait 10
+click right
+wait 20
+screenshot 07_structure_block_screen
+click left @button SAVE
+wait 20
+screen close
+run tp @s 8.5 -60 -0.5 0 0
+aim 8.5 -59.5 2.5
+wait 10
+click right
+wait 20
+click left @button SAVE
+wait 20
+screen close
+# 6. audit
+chat clear
+press key.chat
+wait 5
+type /structurevoidable audit demo
+tap enter
+wait 30
+screenshot 08_audit_demo
+chat clear
+press key.chat
+wait 5
+type /structurevoidable audit minecraft
+tap enter
+wait 80
+screenshot 09_audit_minecraft
+chat clear
+# 7. outline range
+run tp @s 0.5 -55 -22 0 12
+tap 2
+client net.vg.structurevoidable.playtest.VoidHooks#range short
+wait 30
+screenshot 10_range_short
+client net.vg.structurevoidable.playtest.VoidHooks#range far
+wait 30
+screenshot 11_range_far
+client net.vg.structurevoidable.playtest.VoidHooks#range short
+# 8. settings
+client net.vg.structurevoidable.playtest.VoidHooks#settings
+wait 10
+click left @button Client Settings
+move 5 5
+wait 10
+screenshot 12_client_settings
+screen close
+quit

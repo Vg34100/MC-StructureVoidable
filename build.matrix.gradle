@@ -47,6 +47,10 @@ repositories {
     maven { url 'https://maven.terraformersmc.com/releases/' }
     maven { url 'https://maven.neoforged.net/releases/' }
     maven { url 'https://maven.minecraftforge.net/' }
+    maven {
+        url 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 sourceSets.main {
@@ -149,6 +153,13 @@ dependencies {
     }
     modDependency("dev.architectury:architectury-${loader}:${required('architectury_api_version')}")
     if (isFabric) modDependency("com.terraformersmc:modmenu:${required('modmenu_version')}")
+    // Optional Jade look-at tooltips; compile only, never bundled or staged for release smoke.
+    def jade = "maven.modrinth:jade:${required('jade_version')}"
+    add(legacy ? 'modCompileOnly' : 'compileOnly', jade)
+    // Dev client copy so the tooltips can be tested; -Pjade_dev=false leaves it out.
+    if (providers.gradleProperty('jade_dev').getOrElse('true').toBoolean()) {
+        add(legacy ? 'modRuntimeOnly' : 'runtimeOnly', jade) { transitive = false }
+    }
 }
 
 java {

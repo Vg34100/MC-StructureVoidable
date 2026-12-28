@@ -1,6 +1,8 @@
 package net.vg.structurevoidable;
 
+import dev.architectury.event.events.common.CommandRegistrationEvent;
 import net.vg.structurevoidable.block.entity.ModBlockEntities;
+import net.vg.structurevoidable.command.AuditCommand;
 import net.vg.structurevoidable.config.ModConfigs;
 
 public final class Structurevoidable {
@@ -19,6 +21,9 @@ public final class Structurevoidable {
         // Register block entities
         Constants.LOGGER.info("Registering block entities...");
         ModBlockEntities.register();
+
+        // /structurevoidable audit: works in single player and on servers that have the mod.
+        CommandRegistrationEvent.EVENT.register((dispatcher, registry, selection) -> AuditCommand.register(dispatcher));
 
     }
 }

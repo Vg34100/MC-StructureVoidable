@@ -45,7 +45,7 @@ public final class StructureVoidConfigChecks {
                 && Arrays.equals(customized, Files.readAllBytes(configDir.resolve("structurevoidableconfig.properties"))),
                 "existing stable file was replaced by a later versioned file");
         var defaults = ModConfigs.createProvider();
-        check(defaults.keys().size() == 8, "all existing keys tracked once");
+        check(defaults.keys().size() == 11, "all existing keys tracked once");
         check(defaults.get("").contains("config.display.block=false\n"), "boolean display default");
         check(defaults.get("").contains("config.block.type=stone\n"), "block selection default");
         check(SimpleConfig.versionedPath(root, "structurevoidableconfig", "1.0.3").getFileName()
@@ -70,7 +70,11 @@ public final class StructureVoidConfigChecks {
                 check(config.getOrDefault("config.display.block", false), "custom display flag lost");
                 check(config.getOrDefault("config.block.type", "stone").equals("deepslate"), "custom block lost");
                 config.saveChecked();
-                check(Arrays.equals(original, Files.readAllBytes(path)), "mixed-newline no-edit save changed bytes");
+                // Settings added after this file was written are appended; existing bytes stay as they were.
+                byte[] after = Files.readAllBytes(path);
+                check(after.length > original.length
+                        && Arrays.equals(original, Arrays.copyOf(after, original.length)), "mixed-newline no-edit save changed bytes");
+                check(Files.readString(path).contains("config.outline.range=short"), "new setting was not appended");
             }
         }
         Path path = root.resolve("draft.properties");

@@ -30,7 +30,11 @@ public class ClientOptionScreen extends StructureVoidOptionsScreen {
                         draft.outlineColor, value -> draft.outlineColor = value),
                 ConfigOptions.bool("config.display.block", draft.displayBlock, value -> draft.displayBlock = value),
                 ConfigOptions.choice("config.block.type", "block.type.", List.of("stone", "deepslate", "dirt", "netherrack", "endstone"),
-                        draft.blockType, value -> draft.blockType = value)
+                        draft.blockType, value -> draft.blockType = value),
+                ConfigOptions.bool("config.holding.shows.outline", draft.holdingShowsOutline, value -> draft.holdingShowsOutline = value),
+                ConfigOptions.bool("config.save.area.colors", draft.saveAreaColors, value -> draft.saveAreaColors = value),
+                ConfigOptions.choice("config.outline.range", "outline.range.", List.of("short", "medium", "far"),
+                        draft.outlineRange, value -> draft.outlineRange = value)
         });
     }
 

@@ -12,6 +12,9 @@ public final class SettingsDraft {
     public String outlineColor = ModConfigs.OUTLINE_COLOR;
     public boolean displayBlock = ModConfigs.DISPLAY_BLOCK;
     public String blockType = ModConfigs.BLOCK_TYPE;
+    public boolean holdingShowsOutline = ModConfigs.HOLDING_SHOWS_OUTLINE;
+    public boolean saveAreaColors = ModConfigs.SAVE_AREA_COLORS;
+    public String outlineRange = ModConfigs.OUTLINE_RANGE;
 
     public void save() throws IOException {
         SimpleConfig config = ModConfigs.CONFIG;
@@ -23,6 +26,9 @@ public final class SettingsDraft {
         config.set("config.outline.color", outlineColor);
         config.set("config.display.block", displayBlock);
         config.set("config.block.type", blockType);
+        config.set("config.holding.shows.outline", holdingShowsOutline);
+        config.set("config.save.area.colors", saveAreaColors);
+        config.set("config.outline.range", outlineRange);
         config.saveChecked();
 
         ModConfigs.BARRIER_BEHAVIOR = barrierBehavior;
@@ -33,5 +39,8 @@ public final class SettingsDraft {
         ModConfigs.OUTLINE_COLOR = outlineColor;
         ModConfigs.DISPLAY_BLOCK = displayBlock;
         ModConfigs.BLOCK_TYPE = blockType;
+        ModConfigs.HOLDING_SHOWS_OUTLINE = holdingShowsOutline;
+        ModConfigs.SAVE_AREA_COLORS = saveAreaColors;
+        ModConfigs.OUTLINE_RANGE = outlineRange;
     }
 }

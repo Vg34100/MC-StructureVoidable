@@ -24,11 +24,12 @@ public class StructureVoidBlockEntityRenderer implements BlockEntityRenderer<Str
     @Override
     public void render(StructureVoidBlockEntity blockEntity, float partialTick, PoseStack poseStack,
                        MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
-        if (!ModConfigs.OUTLINE_VISIBLE || blockEntity.getLevel() == null) return;
+        if (blockEntity.getLevel() == null) return;
         BlockPos pos = blockEntity.getBlockPos();
+        if (!VoidVisibility.shouldShow(pos)) return;
         if (!blockEntity.getLevel().getBlockState(pos).is(Blocks.STRUCTURE_VOID)) return;
         Vec3 cameraPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
-        if (pos.distToCenterSqr(cameraPos.x, cameraPos.y, cameraPos.z) > 128.0) return;
+        if (pos.distToCenterSqr(cameraPos.x, cameraPos.y, cameraPos.z) > VoidVisibility.rangeSq()) return;
 
         if (ModConfigs.DISPLAY_BLOCK) {
             BlockState display = switch (ModConfigs.BLOCK_TYPE) {
@@ -42,14 +43,12 @@ public class StructureVoidBlockEntityRenderer implements BlockEntityRenderer<Str
                     display, poseStack, bufferSource, packedLight, OverlayTexture.NO_OVERLAY);
         } else {
             VertexConsumer lines = bufferSource.getBuffer(RenderType.lines());
-            float red, green, blue;
-            switch (ModConfigs.OUTLINE_COLOR) {
-                case "void" -> { red = 0.14F; green = 0.70F; blue = 0.78F; }
-                case "barrier" -> { red = 1.0F; green = 0.0F; blue = 0.0F; }
-                default -> { red = 1.0F; green = 0.75F; blue = 0.75F; }
-            }
-            double min = ModConfigs.FULL_BLOCK_RENDER ? 0.0 : 0.45;
-            double max = ModConfigs.FULL_BLOCK_RENDER ? 1.0 : 0.55;
+            int color = VoidVisibility.color(pos);
+            float red = ((color >> 16) & 0xFF) / 255.0F;
+            float green = ((color >> 8) & 0xFF) / 255.0F;
+            float blue = (color & 0xFF) / 255.0F;
+            double min = VoidVisibility.inset(pos);
+            double max = 1.0 - min;
             // Each BER draws only its own block, never a neighboring BER's box.
             LevelRenderer.renderLineBox(poseStack, lines, min, min, min, max, max, max,
                     red, green, blue, 1.0F);

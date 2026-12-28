@@ -9,7 +9,8 @@
   ],
   "mixins": [
     "block.BlockEntityTypeMixin",
-    "block.StructureVoidBlockMixin"
+    "block.StructureVoidBlockMixin",
+    "StructureTemplateAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

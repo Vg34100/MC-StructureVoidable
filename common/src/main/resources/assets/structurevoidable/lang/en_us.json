@@ -18,7 +18,7 @@
   "config.block.type": "Block Type",
 
 
-  "tooltip.barrier.behavior": "If the structure void should have the same behavior as the barrier for rendering. (Default: True)",
+  "tooltip.barrier.behavior": "Holding a structure void shows void markers, like barriers and light blocks. Works in any game mode and either hand. (Default: True)",
   "tooltip.outline.always.visible": "If the outline version of the structure void should always be visible. Caution! May cause lag. (Default: False)",
   "tooltip.full.block.outline": "If the breakable and placeable outline should be a full block. (Default: True)",
   "tooltip.outline.size": "The size of the breakable and placeable outline. (Default: 'small')",
@@ -29,6 +29,28 @@
   "tooltip.display.block": "If the structure void should display as some minecraft mod. Always visible must be on. (Default: False)",
   "tooltip.block.type": "The type of block to display as. Works when Display Block option is on. (Default: Stone)",
 
+
+  "config.holding.shows.outline": "Outline While Holding",
+  "config.save.area.colors": "Save Area Colors",
+  "config.outline.range": "Outline Range",
+  "tooltip.holding.shows.outline": "Holding a structure void in either hand shows the outlines, in any game mode. (Default: True)",
+  "tooltip.save.area.colors": "Near a structure block in Save mode, voids inside its area are green and voids outside it are orange. (Default: True)",
+  "tooltip.outline.range": "How far away outlines are drawn. Far may cause lag with many voids. (Default: Short)",
+  "outline.range.short": "Short (11)",
+  "outline.range.medium": "Medium (24)",
+  "outline.range.far": "Far (48)",
+
+  "jade.structurevoidable.structure_name": "Structure: %s",
+  "jade.structurevoidable.structure_mode": "Mode: %s",
+  "jade.structurevoidable.structure_size": "Size: %s",
+  "jade.structurevoidable.structure_offset": "Offset: %s",
+  "jade.structurevoidable.unnamed": "(no name)",
+  "jade.structurevoidable.jigsaw_name": "Name: %s",
+  "jade.structurevoidable.jigsaw_target": "Target: %s",
+  "jade.structurevoidable.jigsaw_pool": "Pool: %s",
+  "jade.structurevoidable.jigsaw_final_state": "Turns into: %s",
+  "config.jade.plugin_structurevoidable.structure_block": "Structure Block Info",
+  "config.jade.plugin_structurevoidable.jigsaw": "Jigsaw Info",
 
   "outline.color.default": "Default",
   "outline.color.void": "Void",
