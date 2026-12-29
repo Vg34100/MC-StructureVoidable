@@ -157,7 +157,8 @@ dependencies {
     def jade = "maven.modrinth:jade:${required('jade_version')}"
     add(legacy ? 'modCompileOnly' : 'compileOnly', jade)
     // Dev client copy so the tooltips can be tested; -Pjade_dev=false leaves it out.
-    if (providers.gradleProperty('jade_dev').getOrElse('true').toBoolean()) {
+    // Not on Forge 1.20.1: Jade's StringRenderOutputMixin fails to apply in the dev client and crashes it.
+    if (!isForge && providers.gradleProperty('jade_dev').getOrElse('true').toBoolean()) {
         add(legacy ? 'modRuntimeOnly' : 'runtimeOnly', jade) { transitive = false }
     }
 }
