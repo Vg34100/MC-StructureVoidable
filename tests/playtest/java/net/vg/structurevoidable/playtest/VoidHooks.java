@@ -57,7 +57,7 @@ public final class VoidHooks {
 
     /** client ...#settings : open the mod's settings screen (normally reached through Mod Menu). */
     public static void settings(Minecraft mc, String args) { // playtest-allow: setup: the settings screen for a screenshot
-        mc.setScreen(new MainOptionScreen(null));
+        Playtest.setScreen(mc, new MainOptionScreen(null));
     }
 
     /** client ...#full true|false : full-block outlines, so colours read well in a screenshot. */

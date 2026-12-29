@@ -1,0 +1,109 @@
+# Structure maker tools across versions: survival main hand, adventure off hand (real swap key),
+# save-area colours, "Show invisible blocks", Jade lines, saving with the real screen, audit.
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamemode creative
+run kill @e[type=!player]
+run tp @s 0.5 -60 -3 0 15
+run fill -3 -60 4 3 -58 6 minecraft:structure_void
+run setblock -1 -60 5 minecraft:stone
+run setblock -2 -58 4 minecraft:air
+client net.vg.structurevoidable.playtest.VoidHooks#set false none small
+run clear @s
+run item replace entity @s hotbar.1 with minecraft:structure_void
+hud on
+# 1. survival, void in the main hand
+run gamemode survival
+tap 1
+wait 40
+expect net.vg.structurevoidable.playtest.VoidHooks#shown 2 -60 5 false
+screenshot 01_survival_empty_hand
+tap 2
+wait 60
+chat clear
+expect net.vg.structurevoidable.playtest.VoidHooks#shown 2 -60 5 true
+screenshot 02_survival_main_hand
+# 2. adventure, void moved to the off hand with the real swap key, main hand empty
+run gamemode adventure
+wait 10
+press key.swapOffhand
+wait 60
+chat clear
+expect net.vg.structurevoidable.playtest.VoidHooks#shown 2 -60 5 true
+screenshot 03_adventure_off_hand
+press key.swapOffhand
+wait 10
+tap 1
+wait 20
+expect net.vg.structurevoidable.playtest.VoidHooks#shown 2 -60 5 false
+# 3. save-mode structure blocks: inside green, outside orange
+run gamemode creative
+run setblock -4 -60 2 minecraft:structure_block[mode=save]{mode:"SAVE",name:"demo:hut",posX:1,posY:0,posZ:2,sizeX:4,sizeY:3,sizeZ:3,showboundingbox:1b}
+run setblock 8 -60 2 minecraft:structure_block[mode=save]{mode:"SAVE",name:"demo:box",posX:1,posY:0,posZ:2,sizeX:3,sizeY:3,sizeZ:3,showboundingbox:1b}
+run setblock 10 -60 5 minecraft:stone
+run setblock 5 -60 2 minecraft:jigsaw[orientation=up_north]{name:"minecraft:bottom",target:"minecraft:top",pool:"minecraft:village/plains/houses",final_state:"minecraft:cobblestone",joint:"rollable"}
+run tp @s 0.5 -60 -5 0 8
+client net.vg.structurevoidable.playtest.VoidHooks#full true
+tap 2
+wait 40
+chat clear
+expect net.vg.structurevoidable.playtest.VoidHooks#area -3 -60 4 inside
+expect net.vg.structurevoidable.playtest.VoidHooks#area 3 -60 4 outside
+screenshot 04_save_area_colors
+client net.vg.structurevoidable.playtest.VoidHooks#full false
+wait 10
+screenshot 05_save_area_colors_small
+# 4. empty hand, "Show invisible blocks" on the hut's structure block: only its voids show
+tap 1
+run data merge block -4 -60 2 {showair:1b}
+wait 120
+chat clear
+expect net.vg.structurevoidable.playtest.VoidHooks#shown -3 -60 4 true
+expect net.vg.structurevoidable.playtest.VoidHooks#shown 3 -60 4 false
+screenshot 06_show_invisible_blocks
+run data merge block -4 -60 2 {showair:0b}
+wait 10
+# 5. Jade tooltips
+run tp @s -3.5 -60 -0.5 0 0
+aim -3.5 -59.5 2.5
+wait 30
+screenshot 07_jade_structure_block
+run tp @s 5.5 -60 -0.5 0 0
+aim 5.5 -59.5 2.5
+wait 30
+screenshot 08_jade_jigsaw
+# 6. save both with the real structure block screen
+run tp @s -3.5 -60 -0.5 0 0
+aim -3.5 -59.5 2.5
+wait 10
+click right
+wait 20
+click left @button SAVE
+wait 20
+screen close
+run tp @s 8.5 -60 -0.5 0 0
+aim 8.5 -59.5 2.5
+wait 10
+click right
+wait 20
+click left @button SAVE
+wait 20
+screen close
+# 7. audit
+chat clear
+press key.chat
+wait 5
+type /structurevoidable audit demo
+tap enter
+wait 30
+screenshot 09_audit_demo
+chat clear
+press key.chat
+wait 5
+type /structurevoidable audit minecraft
+tap enter
+wait 100
+screenshot 10_audit_minecraft
+quit
