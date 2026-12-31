@@ -2,34 +2,22 @@
   "gui.reset": "Reset",
   "config.save.failed": "Could not save. Try again or Cancel.",
   "config.general.title": "Structure Voidable Settings",
-  "config.server.title": "Server Settings",
-  "config.client.title": "Client Settings",
-
   "config.barrier.behavior": "Barrier Behavior",
   "config.outline.always.visible": "Outline Always Visible",
   "config.full.block.outline": "Full Block Outline",
   "config.outline.size": "Outline Size",
-
-
   "config.full.block.render": "Full Block Render",
   "config.outline.color": "Outline Color",
-
   "config.display.block": "Display as Block",
   "config.block.type": "Block Type",
-
-
   "tooltip.barrier.behavior": "Holding a structure void shows void markers, like barriers and light blocks. Works in any game mode and either hand. (Default: True)",
   "tooltip.outline.always.visible": "If the outline version of the structure void should always be visible. Caution! May cause lag. (Default: False)",
   "tooltip.full.block.outline": "If the breakable and placeable outline should be a full block. (Default: True)",
-  "tooltip.outline.size": "The size of the breakable and placeable outline. (Default: 'small')",
-
+  "tooltip.outline.size": "The size of the breakable and placeable outline. (Default: Small)",
   "tooltip.full.block.render": "If the visible outline render should be a full block. Only works with the always visible option on. (Default: False)",
-  "tooltip.outline.color": "The color of the outline render. (Default:'default')",
-
-  "tooltip.display.block": "If the structure void should display as some minecraft mod. Always visible must be on. (Default: False)",
-  "tooltip.block.type": "The type of block to display as. Works when Display Block option is on. (Default: Stone)",
-
-
+  "tooltip.outline.color": "The color of the outline render. (Default: Default)",
+  "tooltip.display.block": "Draw structure voids as the chosen block. Outline Always Visible must be on. (Default: False)",
+  "tooltip.block.type": "The block to draw. Used when Display as Block is on. (Default: Stone)",
   "config.holding.shows.outline": "Outline While Holding",
   "config.save.area.colors": "Save Area Colors",
   "config.outline.range": "Outline Range",
@@ -39,7 +27,6 @@
   "outline.range.short": "Short (11)",
   "outline.range.medium": "Medium (24)",
   "outline.range.far": "Far (48)",
-
   "jade.structurevoidable.structure_name": "Structure: %s",
   "jade.structurevoidable.structure_mode": "Mode: %s",
   "jade.structurevoidable.structure_size": "Size: %s",
@@ -51,11 +38,9 @@
   "jade.structurevoidable.jigsaw_final_state": "Turns into: %s",
   "config.jade.plugin_structurevoidable.structure_block": "Structure Block Info",
   "config.jade.plugin_structurevoidable.jigsaw": "Jigsaw Info",
-
   "outline.color.default": "Default",
   "outline.color.void": "Void",
   "outline.color.barrier": "Barrier",
-
   "block.type.none": "None",
   "block.type.default": "Default",
   "block.type.stone": "Stone",
@@ -63,14 +48,35 @@
   "block.type.dirt": "Dirt",
   "block.type.netherrack": "Netherrack",
   "block.type.endstone": "End Stone",
-
   "outline.size.none": "None",
   "outline.size.small": "Small",
   "outline.size.medium": "Medium",
   "outline.size.large": "Large",
-
   "key.toggle_outline_visible": "Toggle Structure Void Outline",
   "key.cycle_outline_size": "Cycle Outline Size",
   "key.cycle_block_type": "Cycle Block Type",
-  "category.structurevoidable": "Structure Voidable"
+  "category.structurevoidable": "Structure Voidable",
+  "config.custom.block": "Custom Block",
+  "tooltip.custom.block": "Block id drawn when Block Type is Custom, e.g. minecraft:oak_planks. An unknown id draws stone. (Default: minecraft:stone)",
+  "block.type.glass": "Glass",
+  "block.type.tinted_glass": "Tinted Glass",
+  "block.type.red_glass": "Red Stained Glass",
+  "block.type.custom": "Custom",
+  "jade.structurevoidable.structure_counts": "Voids: %s, Air: %s, Blocks: %s",
+  "jade.structurevoidable.clears_box": "No voids: saving this clears terrain in the whole box",
+  "commands.structurevoidable.audit.checked": "Checked %s structure templates.",
+  "commands.structurevoidable.audit.checked_in": "Checked %s structure templates in %s.",
+  "commands.structurevoidable.audit.failed": "%s failed to load.",
+  "commands.structurevoidable.audit.clearing": "%s have air but no structure voids: they clear terrain in their whole box.",
+  "commands.structurevoidable.audit.entry": "  %s, %s air, 0 voids",
+  "commands.structurevoidable.audit.more": " ... and %s more",
+  "commands.structurevoidable.audit.report": "Full list: %s",
+  "commands.structurevoidable.audit.report_failed": "Could not write %s",
+  "commands.structurevoidable.voids.no_structure_block": "Look at a structure block in Save mode, or give two corners",
+  "commands.structurevoidable.voids.empty_area": "That structure block's save area is empty",
+  "commands.structurevoidable.voids.too_big": "Too many blocks in the specified area (maximum %s, specified %s)",
+  "commands.structurevoidable.fillvoids.none": "No air in that area",
+  "commands.structurevoidable.clearvoids.none": "No structure voids in that area",
+  "commands.structurevoidable.fillvoids.success": "Filled %s air blocks with structure voids",
+  "commands.structurevoidable.clearvoids.success": "Turned %s structure voids back into air"
 }
