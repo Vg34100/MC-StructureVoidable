@@ -43,13 +43,13 @@ public enum StructureTooltips implements IBlockComponentProvider {
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
         if (accessor.getBlockEntity() instanceof StructureBlockEntity structure) {
-            structure(tooltip, structure);
+            structure(tooltip, structure, accessor.getLevel());
         } else if (accessor.getBlockEntity() instanceof JigsawBlockEntity jigsaw) {
             jigsaw(tooltip, jigsaw);
         }
     }
 
-    private static void structure(ITooltip tooltip, StructureBlockEntity structure) {
+    private static void structure(ITooltip tooltip, StructureBlockEntity structure, net.minecraft.world.level.Level level) {
         Component name = structure.hasStructureName()
                 ? Component.literal(structure.getStructureName())
                 : Component.translatable("jade.structurevoidable.unnamed");
@@ -61,6 +61,15 @@ public enum StructureTooltips implements IBlockComponentProvider {
             BlockPos offset = structure.getStructurePos();
             tooltip.add(line("structure_size", Component.literal(size.getX() + " x " + size.getY() + " x " + size.getZ())));
             tooltip.add(line("structure_offset", Component.literal(offset.getX() + ", " + offset.getY() + ", " + offset.getZ())));
+        }
+        if (mode == StructureMode.SAVE) {
+            int[] counts = net.vg.structurevoidable.client.AreaCounts.get(level, structure);
+            if (counts != null) {
+                tooltip.add(Component.translatable("jade.structurevoidable.structure_counts", counts[0], counts[1], counts[2])
+                        .withStyle(ChatFormatting.GRAY));
+                if (counts[0] == 0 && counts[1] > 0)
+                    tooltip.add(Component.translatable("jade.structurevoidable.clears_box").withStyle(ChatFormatting.GOLD));
+            }
         }
     }
 
