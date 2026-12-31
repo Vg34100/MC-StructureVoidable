@@ -91,27 +91,32 @@ public final class AuditCommand {
         final int checked = results.size(), unreadable = failed;
         String scope = namespace == null ? "" : " in " + namespace;
 
-        source.sendSuccess(() -> Component.literal("Checked " + checked + " structure templates" + scope
-                + (unreadable > 0 ? " (" + unreadable + " failed to load)" : "") + "."), false);
+        // Server-sent text: translated on clients with the mod, English fallback for vanilla clients.
+        source.sendSuccess(() -> namespace == null
+                ? Component.translatableWithFallback("commands.structurevoidable.audit.checked", "Checked %s structure templates.", checked)
+                : Component.translatableWithFallback("commands.structurevoidable.audit.checked_in", "Checked %s structure templates in %s.", checked, namespace), false);
+        if (unreadable > 0) source.sendSuccess(() -> Component.translatableWithFallback("commands.structurevoidable.audit.failed",
+                "%s failed to load.", unreadable).withStyle(ChatFormatting.GOLD), false);
         if (checked == 0) return 0;
-        source.sendSuccess(() -> Component.literal(clearing.size() + " have air but no structure voids: they clear terrain in their whole box.")
+        source.sendSuccess(() -> Component.translatableWithFallback("commands.structurevoidable.audit.clearing",
+                        "%s have air but no structure voids: they clear terrain in their whole box.", clearing.size())
                 .withStyle(clearing.isEmpty() ? ChatFormatting.GREEN : ChatFormatting.GOLD), false);
         for (Result result : clearing.subList(0, Math.min(SHOWN, clearing.size()))) {
             source.sendSuccess(() -> Component.literal(" " + result.id()).withStyle(ChatFormatting.YELLOW)
-                    .append(Component.literal("  " + size(result.size()) + ", " + result.air() + " air, 0 voids")
+                    .append(Component.translatableWithFallback("commands.structurevoidable.audit.entry", "  %s, %s air, 0 voids", size(result.size()), result.air())
                             .withStyle(ChatFormatting.GRAY)), false);
         }
         if (clearing.size() > SHOWN) {
-            source.sendSuccess(() -> Component.literal(" ... and " + (clearing.size() - SHOWN) + " more")
+            source.sendSuccess(() -> Component.translatableWithFallback("commands.structurevoidable.audit.more", " ... and %s more", clearing.size() - SHOWN)
                     .withStyle(ChatFormatting.GRAY), false);
         }
         Path report = Path.of(REPORT).toAbsolutePath();
         try {
             Files.write(report, lines(results, scope), StandardCharsets.UTF_8);
-            source.sendSuccess(() -> Component.literal("Full list: " + report).withStyle(ChatFormatting.GRAY), false);
+            source.sendSuccess(() -> Component.translatableWithFallback("commands.structurevoidable.audit.report", "Full list: %s", report.toString()).withStyle(ChatFormatting.GRAY), false);
         } catch (IOException failure) {
             Constants.LOGGER.warn("Could not write {}", report, failure);
-            source.sendFailure(Component.literal("Could not write " + report));
+            source.sendFailure(Component.translatableWithFallback("commands.structurevoidable.audit.report_failed", "Could not write %s", report.toString()));
         }
         return checked;
     }
