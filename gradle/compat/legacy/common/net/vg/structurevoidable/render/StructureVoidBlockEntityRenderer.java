@@ -32,13 +32,7 @@ public class StructureVoidBlockEntityRenderer implements BlockEntityRenderer<Str
         if (pos.distToCenterSqr(cameraPos.x, cameraPos.y, cameraPos.z) > VoidVisibility.rangeSq()) return;
 
         if (ModConfigs.DISPLAY_BLOCK) {
-            BlockState display = switch (ModConfigs.BLOCK_TYPE) {
-                case "deepslate" -> Blocks.DEEPSLATE.defaultBlockState();
-                case "dirt" -> Blocks.DIRT.defaultBlockState();
-                case "netherrack" -> Blocks.NETHERRACK.defaultBlockState();
-                case "endstone" -> Blocks.END_STONE.defaultBlockState();
-                default -> Blocks.STONE.defaultBlockState();
-            };
+            BlockState display = DisplayBlocks.state(ModConfigs.BLOCK_TYPE);
             Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
                     display, poseStack, bufferSource, packedLight, OverlayTexture.NO_OVERLAY);
         } else {
