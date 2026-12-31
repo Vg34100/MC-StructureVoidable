@@ -7,7 +7,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.vg.structurevoidable.client.gui.screen.option.MainOptionScreen;
+import net.vg.structurevoidable.client.gui.screen.option.ClientOptionScreen;
 import net.vg.structurevoidable.StructureVoidableClient;
 import net.vg.structurevoidable.Constants;
 import net.vg.structurevoidable.util.ModKeyMaps;
@@ -26,6 +26,6 @@ public final class ForgeClientHooks {
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(StructureVoidableClient::initializeClientWithNativeKeys);
         ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
-                () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new MainOptionScreen(parent)));
+                () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ClientOptionScreen(parent)));
     }
 }

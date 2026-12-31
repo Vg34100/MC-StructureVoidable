@@ -3,6 +3,7 @@ package net.vg.structurevoidable.client.gui.screen.option;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -12,7 +13,24 @@ public class ClientOptionScreen extends StructureVoidOptionsScreen {
     private final SettingsDraft draft = new SettingsDraft();
 
     public ClientOptionScreen(Screen parent) {
-        super(parent, Component.translatable("config.client.title"));
+        super(parent, Component.translatable("config.general.title"));
+    }
+
+    private net.minecraft.client.gui.components.EditBox customBlock;
+
+    @Override
+    protected Component extraLabel() { return Component.translatable("config.custom.block"); }
+
+    @Override
+    protected net.minecraft.client.gui.components.EditBox extraBox() {
+        if (customBlock == null) {
+            customBlock = new net.minecraft.client.gui.components.EditBox(Minecraft.getInstance().font, 0, 0, 200, 20, Component.translatable("config.custom.block"));
+            customBlock.setMaxLength(128);
+            customBlock.setValue(draft.customBlock);
+            customBlock.setResponder(value -> draft.customBlock = value.trim());
+            customBlock.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("tooltip.custom.block")));
+        }
+        return customBlock;
     }
 
     @Override
@@ -29,7 +47,7 @@ public class ClientOptionScreen extends StructureVoidOptionsScreen {
                 ConfigOptions.choice("config.outline.color", "outline.color.", List.of("default", "void", "barrier"),
                         draft.outlineColor, value -> draft.outlineColor = value),
                 ConfigOptions.bool("config.display.block", draft.displayBlock, value -> draft.displayBlock = value),
-                ConfigOptions.choice("config.block.type", "block.type.", List.of("stone", "deepslate", "dirt", "netherrack", "endstone"),
+                ConfigOptions.choice("config.block.type", "block.type.", net.vg.structurevoidable.render.DisplayBlocks.TYPES,
                         draft.blockType, value -> draft.blockType = value),
                 ConfigOptions.bool("config.holding.shows.outline", draft.holdingShowsOutline, value -> draft.holdingShowsOutline = value),
                 ConfigOptions.bool("config.save.area.colors", draft.saveAreaColors, value -> draft.saveAreaColors = value),

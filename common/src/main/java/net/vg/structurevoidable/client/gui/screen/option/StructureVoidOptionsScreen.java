@@ -26,6 +26,9 @@ public abstract class StructureVoidOptionsScreen extends OptionsSubScreen {
     }
 
     protected boolean hasDraft() { return false; }
+    /** An optional labelled text box shown above Done/Cancel (vanilla options lists only hold options). */
+    protected net.minecraft.client.gui.components.EditBox extraBox() { return null; }
+    protected Component extraLabel() { return Component.empty(); }
     protected void saveChanges() {}
 
     //? if <1.21 {
@@ -33,9 +36,18 @@ public abstract class StructureVoidOptionsScreen extends OptionsSubScreen {
 
     @Override
     protected void init() {
-        list = new OptionsList(minecraft, width, height, 32, height - 32, 25);
+        var box = extraBox();
+        list = new OptionsList(minecraft, width, height, 32, height - 32 - (box != null ? 24 : 0), 25);
         addWidget(list);
         addOptions();
+        if (box != null) {
+            int labelWidth = font.width(extraLabel()) + 6;
+            addRenderableWidget(new net.minecraft.client.gui.components.StringWidget(width / 2 - 155, height - 51 + 6, labelWidth, 9, extraLabel(), font));
+            box.setX(width / 2 - 155 + labelWidth);
+            box.setY(height - 51);
+            box.setWidth(310 - labelWidth);
+            addRenderableWidget(box);
+        }
         done = addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose())
                 .bounds(width / 2 - (hasDraft() ? 155 : 100), height - 27, hasDraft() ? 150 : 200, 20).build());
         if (hasDraft()) addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, button -> cancel())
@@ -51,7 +63,20 @@ public abstract class StructureVoidOptionsScreen extends OptionsSubScreen {
     *///? } else {
     @Override
     protected void addFooter() {
-        var footer = layout.addToFooter(LinearLayout.horizontal().spacing(8));
+        var box = extraBox();
+        LinearLayout footer;
+        if (box != null) {
+            layout.setFooterHeight(57);
+            var column = layout.addToFooter(LinearLayout.vertical().spacing(4));
+            var row = column.addChild(LinearLayout.horizontal().spacing(6));
+            int labelWidth = font.width(extraLabel());
+            row.addChild(new net.minecraft.client.gui.components.StringWidget(labelWidth, 20, extraLabel(), font));
+            box.setWidth(310 - labelWidth - 6);
+            row.addChild(box);
+            footer = column.addChild(LinearLayout.horizontal().spacing(8));
+        } else {
+            footer = layout.addToFooter(LinearLayout.horizontal().spacing(8));
+        }
         done = footer.addChild(Button.builder(CommonComponents.GUI_DONE, button -> onClose())
                 .width(hasDraft() ? 150 : 200).build());
         if (hasDraft()) footer.addChild(Button.builder(CommonComponents.GUI_CANCEL, button -> cancel()).width(150).build());
