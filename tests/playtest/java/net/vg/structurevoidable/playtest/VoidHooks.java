@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.vg.playtest.Playtest;
 import net.vg.structurevoidable.client.StructureAreas;
-import net.vg.structurevoidable.client.gui.screen.option.MainOptionScreen;
+import net.vg.structurevoidable.client.gui.screen.option.ClientOptionScreen;
 import net.vg.structurevoidable.render.VoidVisibility;
 import net.vg.structurevoidable.config.ModConfigs;
 
@@ -57,11 +57,41 @@ public final class VoidHooks {
 
     /** client ...#settings : open the mod's settings screen (normally reached through Mod Menu). */
     public static void settings(Minecraft mc, String args) { // playtest-allow: setup: the settings screen for a screenshot
-        Playtest.setScreen(mc, new MainOptionScreen(null));
+        Playtest.setScreen(mc, new ClientOptionScreen(null));
     }
 
     /** client ...#full true|false : full-block outlines, so colours read well in a screenshot. */
     public static void full(Minecraft mc, String args) { // playtest-allow: setup: outline style for a screenshot
         ModConfigs.FULL_BLOCK_RENDER = Boolean.parseBoolean(args.trim());
+    }
+
+    /** client ...#custom BLOCK_ID : the Custom Block setting. */
+    public static void custom(Minecraft mc, String args) { // playtest-allow: setup: the custom block id for a screenshot
+        ModConfigs.CUSTOM_BLOCK = args.trim();
+    }
+
+    private static java.util.concurrent.CompletableFuture<?> reload;
+
+    /** client ...#lang CODE : select a game language and reload resources, like the language screen does. */
+    public static void lang(Minecraft mc, String args) { // playtest-allow: setup: pick the game language for translation screenshots
+        String code = args.trim();
+        mc.options.languageCode = code;
+        mc.getLanguageManager().setSelected(code);
+        reload = mc.reloadResourcePacks();
+        Playtest.note("language -> " + code);
+    }
+
+    /** waitfor ...#langReady CODE : true once CODE is selected and the resource reload finished. */
+    public static boolean langReady(Minecraft mc, String args) {
+        return reload != null && reload.isDone() && args.trim().equals(mc.getLanguageManager().getSelected());
+    }
+
+    /** expect ...#block X Y Z ID : the block at X Y Z in the client world. */
+    public static boolean block(Minecraft mc, String args) {
+        String[] a = args.trim().split("\\s+");
+        BlockPos pos = new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
+        String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(pos).getBlock()).toString();
+        Playtest.note("block " + pos.toShortString() + " = " + id);
+        return id.equals(a[3]);
     }
 }
