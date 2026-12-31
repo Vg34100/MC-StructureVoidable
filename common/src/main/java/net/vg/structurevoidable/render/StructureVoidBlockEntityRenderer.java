@@ -104,13 +104,7 @@ public class StructureVoidBlockEntityRenderer implements BlockEntityRenderer<Str
     private void renderDisplayBlock(RenderState state, PoseStack poseStack, SubmitNodeCollector nodeCollector) {
         if (state.cardinalLighting == null || state.lightEngine == null || state.biome == null) return;
 
-        BlockState blockState = switch (state.blockType) {
-            case "deepslate" -> Blocks.DEEPSLATE.defaultBlockState();
-            case "dirt" -> Blocks.DIRT.defaultBlockState();
-            case "netherrack" -> Blocks.NETHERRACK.defaultBlockState();
-            case "endstone" -> Blocks.END_STONE.defaultBlockState();
-            default -> Blocks.STONE.defaultBlockState();
-        };
+        BlockState blockState = DisplayBlocks.state(state.blockType);
 
         MovingBlockRenderState movingState = new MovingBlockRenderState();
         movingState.blockState = blockState;

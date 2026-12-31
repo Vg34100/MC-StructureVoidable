@@ -7,7 +7,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.vg.structurevoidable.client.gui.screen.option.MainOptionScreen;
+import net.vg.structurevoidable.client.gui.screen.option.ClientOptionScreen;
 import net.vg.structurevoidable.StructureVoidableClient;
 import net.vg.structurevoidable.Constants;
 import net.vg.structurevoidable.util.ModKeyMaps;
@@ -32,6 +32,6 @@ public final class NeoForgeClientHooks {
         event.enqueueWork(StructureVoidableClient::initializeClientWithNativeKeys);
         ModList.get().getModContainerById(Constants.MOD_ID).orElseThrow()
                 .registerExtensionPoint(IConfigScreenFactory.class,
-                        (container, parent) -> new MainOptionScreen(parent));
+                        (container, parent) -> new ClientOptionScreen(parent));
     }
 }

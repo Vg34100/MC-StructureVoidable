@@ -107,7 +107,6 @@ client net.vg.structurevoidable.playtest.VoidHooks#range short
 # 8. settings
 client net.vg.structurevoidable.playtest.VoidHooks#settings
 wait 10
-click left @button Client Settings
 move 5 5
 wait 10
 screenshot 12_client_settings

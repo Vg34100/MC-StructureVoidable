@@ -49,7 +49,8 @@ public class ModKeyMaps {
     );
 
     private static final List<String> OUTLINE_SIZES = Arrays.asList("none", "small", "medium", "large");
-    private static final List<String> BLOCK_TYPES = Arrays.asList("none", "default", "stone", "deepslate", "dirt", "netherrack", "endstone");
+    private static final List<String> BLOCK_TYPES = new java.util.ArrayList<>(Arrays.asList("none", "default"));
+    static { BLOCK_TYPES.addAll(net.vg.structurevoidable.render.DisplayBlocks.TYPES); }
 
     /** All key mappings, for loaders that register them through a native event. */
     public static List<KeyMapping> mappings() {

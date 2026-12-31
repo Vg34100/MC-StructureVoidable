@@ -1,0 +1,108 @@
+# Round 4: settings on one page with the custom block box, new display blocks, Jade counts,
+# fillvoids/clearvoids typed in chat, and the translations (es_es, ja_jp).
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamerule doDaylightCycle false
+run gamerule doMobSpawning false
+run kill @e[type=!player]
+run gamemode creative
+run tp @s 0.5 -60 -5 0 8
+run fill -3 -60 4 3 -58 6 minecraft:structure_void
+run setblock -1 -60 5 minecraft:stone
+run setblock -4 -60 2 minecraft:structure_block[mode=save]{mode:"SAVE",name:"demo:hut",posX:1,posY:0,posZ:2,sizeX:4,sizeY:3,sizeZ:3,showboundingbox:1b}
+client net.vg.structurevoidable.playtest.VoidHooks#set false none small
+run clear @s
+run item replace entity @s hotbar.1 with minecraft:structure_void
+hud on
+# 1. settings: one page, custom block box
+client net.vg.structurevoidable.playtest.VoidHooks#settings
+wait 10
+move 5 5
+screenshot 01_settings
+screen close
+# 2. display as block: glass, tinted glass, red glass, custom
+client net.vg.structurevoidable.playtest.VoidHooks#set true glass
+wait 20
+screenshot 02_display_glass
+client net.vg.structurevoidable.playtest.VoidHooks#set true tinted_glass
+wait 20
+screenshot 03_display_tinted_glass
+client net.vg.structurevoidable.playtest.VoidHooks#set true red_glass
+wait 20
+screenshot 04_display_red_glass
+client net.vg.structurevoidable.playtest.VoidHooks#custom minecraft:oak_planks
+client net.vg.structurevoidable.playtest.VoidHooks#set true custom
+wait 20
+screenshot 05_display_custom_planks
+client net.vg.structurevoidable.playtest.VoidHooks#set false none small
+# 3. Jade counts on the Save-mode structure block
+tap 2
+run tp @s -3.5 -60 -0.5 0 0
+aim -3.5 -59.5 2.5
+wait 30
+screenshot 06_jade_counts
+# 4. clearvoids then fillvoids, typed in chat while looking at the structure block
+chat clear
+press key.chat
+wait 5
+type /structurevoidable clearvoids
+tap enter
+wait 20
+expect net.vg.structurevoidable.playtest.VoidHooks#block -3 -60 4 minecraft:air
+aim -3.5 -59.5 2.5
+wait 30
+screenshot 07_clearvoids_jade
+press key.chat
+wait 5
+type /structurevoidable fillvoids
+tap enter
+wait 20
+expect net.vg.structurevoidable.playtest.VoidHooks#block -3 -60 4 minecraft:structure_void
+expect net.vg.structurevoidable.playtest.VoidHooks#block -1 -60 5 minecraft:stone
+aim -3.5 -59.5 2.5
+wait 30
+screenshot 08_fillvoids_jade
+click right
+wait 20
+screenshot 08b_structure_screen_counts
+screen close
+press key.chat
+wait 5
+type /structurevoidable fillvoids -20 -60 -20 20 -40 20
+tap enter
+wait 20
+screenshot 09_fillvoids_too_big
+chat clear
+# 5. translations
+client net.vg.structurevoidable.playtest.VoidHooks#lang es_es
+waitfor 600 net.vg.structurevoidable.playtest.VoidHooks#langReady es_es
+wait 60
+aim -3.5 -59.5 2.5
+wait 30
+screenshot 10_es_jade
+client net.vg.structurevoidable.playtest.VoidHooks#settings
+wait 10
+move 5 5
+screenshot 11_es_settings
+screen close
+client net.vg.structurevoidable.playtest.VoidHooks#lang ja_jp
+waitfor 600 net.vg.structurevoidable.playtest.VoidHooks#langReady ja_jp
+wait 60
+aim -3.5 -59.5 2.5
+wait 30
+press key.chat
+wait 5
+type /structurevoidable clearvoids
+tap enter
+wait 30
+screenshot 12_ja_jade_chat
+client net.vg.structurevoidable.playtest.VoidHooks#settings
+wait 10
+move 5 5
+screenshot 13_ja_settings
+screen close
+client net.vg.structurevoidable.playtest.VoidHooks#lang en_us
+waitfor 600 net.vg.structurevoidable.playtest.VoidHooks#langReady en_us
+quit

@@ -23,7 +23,10 @@ public final class Structurevoidable {
         ModBlockEntities.register();
 
         // /structurevoidable audit: works in single player and on servers that have the mod.
-        CommandRegistrationEvent.EVENT.register((dispatcher, registry, selection) -> AuditCommand.register(dispatcher));
+        CommandRegistrationEvent.EVENT.register((dispatcher, registry, selection) -> {
+            AuditCommand.register(dispatcher);
+            net.vg.structurevoidable.command.VoidFillCommand.register(dispatcher);
+        });
 
     }
 }
